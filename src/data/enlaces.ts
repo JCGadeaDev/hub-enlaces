@@ -37,8 +37,8 @@ export const portafolios = [
         titulo: 'Portafolio Full-Stack & Cloud',
         descripcion:
             'Aplicaciones .NET, React, Astro y Next.js con despliegue en Azure, AWS y Google Cloud.',
-        host: 'portafolio-jc-gadea.vercel.app',
-        url: 'https://portafolio-jc-gadea.vercel.app/',
+        host: 'portafolio.jcgadeadev.com',
+        url: 'https://portafolio.jcgadeadev.com/',
         estado: 'activo',
         icono: 'lucide:layers', 
         tono: 'accent-2',

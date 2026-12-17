@@ -1,8 +1,5 @@
 ---
-import '@fontsource-variable/ibm-plex-sans';
-import '@fontsource/ibm-plex-sans-condensed/600.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource-variable/manrope';
 import { perfil, portafolios } from '../data/enlaces';
 
 interface Props {
@@ -12,99 +9,96 @@ interface Props {
 
 const { titulo, descripcion } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL('og.png', Astro.site).href;
+// La versión en la query obliga a navegadores y redes sociales a soltar el recurso cacheado.
+const ogImage = new URL('og.png?v=2', Astro.site).href;
+const ogImageAlt = `${perfil.nombre} — ${perfil.roles.join(', ')}`;
 
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: perfil.nombre,
-  jobTitle: perfil.rol,
+  jobTitle: perfil.roles,
   email: `mailto:${perfil.email}`,
   url: canonical,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Roma',
+    addressLocality: 'Rome',
     addressCountry: 'IT',
   },
   knowsAbout: [
-    'Arquitectura de soluciones',
-    'Ingeniería de datos',
-    'Cloud computing',
+    'Data Architecture',
+    'Cloud Engineering',
+    'Database Engineering',
     'Business Intelligence',
-    'Desarrollo full-stack',
+    'Applied AI',
+    'Software Architecture',
   ],
   sameAs: [perfil.linkedin, perfil.github, ...portafolios.map((p) => p.url)],
 };
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0a1520" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <meta name="theme-color" content="#0B1220" />
+    <meta name="color-scheme" content="dark" />
 
     <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={perfil.nombre} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} is:inline />
   </head>
   <body>
-    <div class="ambiente" aria-hidden="true">
-      <span class="luz luz-1"></span>
-      <span class="luz luz-2"></span>
-      <span class="luz luz-3"></span>
-    </div>
+    <div class="fondo" aria-hidden="true"></div>
     <slot />
   </body>
 </html>
 
 <style is:global>
+  /* Tokens de diseño. La identidad es oscura; no hay variante clara. */
   :root {
-    --paper: #e7ebf0;
-    --surface: #ffffff;
-    --ink: #0d1b2a;
-    --ink-2: #4a5b6e;
-    --rule: #c4d0dc;
+    color-scheme: dark;
 
-    --accent: #0a6376;
-    --accent-2: #6d3bbf;
-    --accent-3: #c2415f;
+    --bg: #0b1220;
+    --surface: #111c2e;
+    --card: #162235;
+    --card-hover: #1e293b;
+    --text: #e2e8f0;
+    --text-2: #94a3b8;
+    --primary: #3b82f6;
+    /* --primary no llega a 4.5:1 sobre las tarjetas; este tono es para texto, iconos y foco. */
+    --primary-text: #60a5fa;
+    --accent: #2dd4bf;
+    --border: #243449;
 
-    --activo: #14684a;
-    --construccion: #7d5410;
+    --radius-s: 10px;
+    --radius-m: 14px;
+    --radius-l: 20px;
 
-    --sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
-    --display: 'IBM Plex Sans Condensed', var(--sans);
-    --mono: 'IBM Plex Mono', ui-monospace, monospace;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #0a1520;
-      --surface: #101e2c;
-      --ink: #e5ecf3;
-      --ink-2: #93a5b7;
-      --rule: #22374a;
-
-      --accent: #5cc6da;
-      --accent-2: #a78bfa;
-      --accent-3: #f472a3;
-
-      --activo: #4bbd93;
-      --construccion: #d3a044;
-
-    }
+    --font: 'Manrope Variable', system-ui, sans-serif;
+    --transition: 0.18s ease;
   }
 
   *,
@@ -114,90 +108,86 @@ const personSchema = {
   }
 
   html {
-    background-color: var(--paper);
+    background-color: var(--bg);
   }
 
   body {
-    position: relative;
     margin: 0;
     min-height: 100vh;
-    color: var(--ink);
-    font-family: var(--sans);
+    color: var(--text);
+    font-family: var(--font);
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Capa de ambiente: rejilla + circuiteria + luces a la deriva.
-     Colores literales a proposito: esta capa debe funcionar
-     aunque cualquier variable falle. */
-  .ambiente {
+  .fondo {
     position: fixed;
     inset: 0;
     z-index: 0;
-    overflow: hidden;
     pointer-events: none;
-    background-color: #0a1520;
-    background-image:
-      radial-gradient(circle at 50% 50%, rgba(92, 198, 218, 0.5) 1.5px, transparent 1.6px),
-      repeating-linear-gradient(45deg, transparent 0 27px, rgba(167, 139, 250, 0.13) 27px 28px),
-      repeating-linear-gradient(-45deg, transparent 0 27px, rgba(244, 114, 163, 0.1) 27px 28px),
-      linear-gradient(to right, rgba(34, 55, 74, 0.7) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(34, 55, 74, 0.7) 1px, transparent 1px);
-    background-size: 56px 56px, auto, auto, 28px 28px, 28px 28px;
+    background: radial-gradient(70% 55% at 50% 0%, rgb(59 130 246 / 0.1), transparent 70%);
   }
 
-  .luz {
+  .fondo::before {
+    content: '';
     position: absolute;
-    border-radius: 50%;
-    opacity: 0.42;
-  }
-
-  .luz-1 {
-    top: -25%;
-    left: -20%;
-    width: 70vw;
-    height: 70vw;
-    background: radial-gradient(circle, #5cc6da 0%, transparent 62%);
-    animation: deriva-1 26s ease-in-out infinite alternate;
-  }
-
-  .luz-2 {
-    bottom: -30%;
-    right: -22%;
-    width: 75vw;
-    height: 75vw;
-    background: radial-gradient(circle, #a78bfa 0%, transparent 62%);
-    animation: deriva-2 32s ease-in-out infinite alternate;
-  }
-
-  .luz-3 {
-    top: 28%;
-    right: 12%;
-    width: 50vw;
-    height: 50vw;
-    background: radial-gradient(circle, #f472a3 0%, transparent 65%);
-    animation: deriva-3 38s ease-in-out infinite alternate;
-  }
-
-  @keyframes deriva-1 {
-    from { transform: translate(0, 0) scale(1); }
-    to { transform: translate(12vw, 8vh) scale(1.15); }
-  }
-
-  @keyframes deriva-2 {
-    from { transform: translate(0, 0) scale(1.08); }
-    to { transform: translate(-13vw, -9vh) scale(0.94); }
-  }
-
-  @keyframes deriva-3 {
-    from { transform: translate(0, 0) scale(0.92); }
-    to { transform: translate(-8vw, 11vh) scale(1.2); }
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgb(148 163 184 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(148 163 184 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center top;
+    mask-image: radial-gradient(90% 75% at 50% 20%, #000, transparent);
   }
 
   main {
     position: relative;
     z-index: 1;
+    display: flex;
+    justify-content: center;
+    padding: clamp(12px, 5vw, 64px) clamp(12px, 3vw, 20px);
+  }
+
+  .panel {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    padding: clamp(18px, 5vw, 40px);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    box-shadow: 0 24px 56px -32px rgb(0 0 0 / 0.7);
+  }
+
+  /* Superficie común a tarjetas y filas de contacto. */
+  .superficie {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    transition:
+      background-color var(--transition),
+      border-color var(--transition),
+      transform var(--transition);
+  }
+
+  .interactiva:hover,
+  .interactiva:has(a:focus-visible),
+  a.interactiva:focus-visible {
+    background-color: var(--card-hover);
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    transform: translateY(-1px);
+  }
+
+  .icono-caja {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-s);
+    border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+    background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--primary-text);
   }
 
   a {
@@ -205,14 +195,29 @@ const personSchema = {
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline: 2px solid var(--primary-text);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 480px) {
+    .icono-caja {
+      width: 40px;
+      height: 40px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .luz {
+    *,
+    *::before,
+    *::after {
       animation: none !important;
+      transition: none !important;
+    }
+
+    .interactiva:hover,
+    .interactiva:has(a:focus-visible),
+    a.interactiva:focus-visible {
+      transform: none;
     }
   }
 </style>

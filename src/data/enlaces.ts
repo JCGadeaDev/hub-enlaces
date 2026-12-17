@@ -3,7 +3,6 @@ interface EnlaceBase {
     descripcion: string;
     host: string;
     icono: string;
-    tono: string;
 }
 
 export type Enlace =
@@ -12,11 +11,11 @@ export type Enlace =
 
 
 export const perfil = {
-    nombre: ' Juan Carlos Gadea Brenes',
-    rol: 'Data Engineer | Full Stack Developer | Solutions Architect | Technical Lead & Cloud Engineer',
-    especialidad: 'Data Analyst · Cloud · Full-Stack Developer',
-    ubicacion: 'Roma, IT',
-    disponibilidad: 'Remoto · LATAM · ES · EU',
+    nombre: 'Juan Carlos Gadea Brenes',
+    roles: ['Data Engineer', 'Solutions Architect', 'Full Stack Developer'],
+    areas: ['Data Architecture', 'Cloud Platforms', 'Applied AI'],
+    ubicacion: 'Rome, Italy',
+    disponibilidad: 'Open to international opportunities',
     email: 'jcgambeta89@gmail.com',
     linkedin: 'https://www.linkedin.com/in/jcgadeadev/',
     github: 'https://github.com/JCGadeaDev',
@@ -24,49 +23,45 @@ export const perfil = {
 
 export const portafolios = [
     {
-        titulo: 'Portafolio de Datos & BI',
+        titulo: 'Data & BI Portfolio',
         descripcion:
-            'Pipelines ETL/ELT, arquitectura Medallion, dashboards en Power BI y análisis con Python.',
+            'ETL/ELT pipelines, Medallion architecture, Power BI dashboards and analytics with Python.',
         host: 'datascienceportfol.io/jcgambeta89',
         url: 'https://www.datascienceportfol.io/jcgambeta89',
         estado: 'activo',
         icono: 'lucide:chart-no-axes-combined',
-        tono: 'accent', 
     },
     {
-        titulo: 'Portafolio Full-Stack & Cloud',
+        titulo: 'Full\u2011Stack & Cloud Portfolio', // \u2011: guion que no parte de línea
         descripcion:
-            'Aplicaciones .NET, React, Astro y Next.js con despliegue en Azure, AWS y Google Cloud.',
+            '.NET, React, Astro and Next.js applications deployed on Azure, AWS and Google Cloud.',
         host: 'portafolio.jcgadeadev.com',
         url: 'https://portafolio.jcgadeadev.com/',
         estado: 'activo',
-        icono: 'lucide:layers', 
-        tono: 'accent-2',
+        icono: 'lucide:layers',
     },
 ] satisfies Enlace[];
 
 export const blogs = [
     {
-        titulo: 'Blog de tecnología y datos',
+        titulo: 'Tech & Data Blog',
         descripcion:
-            'Arquitectura, ingeniería de datos, desarrollo de software, artículos, novedades y notas de campo sobre proyectos en producción.',
+            'Architecture, data engineering, software development, articles, news and field notes from production projects.',
         host: 'tech.jcgadeadev.com',
         estado: 'construccion',
         icono: 'lucide:terminal',
-        tono: 'accent', 
     },
     {
-        titulo: 'Blog de cine y entretenimiento',
-        descripcion: 'Reseñas, ensayos y apuntes de lo que veo dentro y fuera de la sala.',
+        titulo: 'Film & Entertainment Blog',
+        descripcion: 'Reviews, essays and notes on what I watch, in and out of the theater.',
         host: 'fotograma.jcgadeadev.com',
         estado: 'construccion',
         icono: 'lucide:clapperboard',
-        tono: 'accent-3'      
     },
 ] satisfies Enlace[];
 
 export const contacto = [
-  { etiqueta: 'LinkedIn', url: perfil.linkedin, host: 'in/jcgadeadev', icono: 'simple-icons:linkedin' },
-  { etiqueta: 'GitHub', url: perfil.github, host: 'JCGadeaDev', icono: 'simple-icons:github' },
+  { etiqueta: 'LinkedIn', url: perfil.linkedin, host: 'in/jcgadeadev', icono: 'lucide:linkedin' },
+  { etiqueta: 'GitHub', url: perfil.github, host: 'JCGadeaDev', icono: 'lucide:github' },
   { etiqueta: 'Email', url: `mailto:${perfil.email}`, host: perfil.email, icono: 'lucide:mail' },
 ] as const;

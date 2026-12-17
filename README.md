@@ -25,7 +25,7 @@ entidad son suyos. Este proyecto existe para conservar tres cosas:
 | Lenguaje | TypeScript en modo estricto |
 | Estilos | CSS con variables y ámbito por componente, sin framework |
 | Iconos | astro-icon + Iconify (sprite SVG generado en build) |
-| Tipografía | IBM Plex (Sans, Sans Condensed, Mono) autoalojada vía Fontsource |
+| Tipografía | Manrope (variable) autoalojada vía Fontsource |
 | Hosting | Cloudflare Pages |
 
 ## Decisiones técnicas
@@ -69,8 +69,10 @@ npm run preview  # sirve la build localmente
 
 ```
 src/
-  assets/foto-perfil.png      retrato (lo optimiza Astro)
+  assets/foto-perfil.jpg      retrato (lo optimiza Astro)
   components/TarjetaEnlace    tarjeta con estado activo/construcción
+  components/BotonCompartir   botón de compartir (nativo o portapapeles)
+  components/MarcaJC          monograma de la marca en SVG
   data/enlaces.ts             todo el contenido editable
   layouts/Base.astro          head, SEO, JSON-LD y tokens de diseño
   pages/index.astro           la página
@@ -89,7 +91,7 @@ En la entrada correspondiente de `enlaces.ts`:
 
 ```ts
 {
-  titulo: 'Blog de tecnología y datos',
+  titulo: 'Tech & Data Blog',
   host:  // el dominio real
   url:  // añadir
   estado: 'activo', // cambiar
@@ -97,7 +99,7 @@ En la entrada correspondiente de `enlaces.ts`:
 }
 ```
 
-La tarjeta pasa sola de "En construcción" a activa y clicable.
+La tarjeta pasa sola de "Coming soon" a activa y clicable.
 
 ## Licencia
 
